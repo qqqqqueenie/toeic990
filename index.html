@@ -94,7 +94,7 @@ section h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px;color:var(--emd)}
  <div class="wrap">
   <div>
    <h1>多益 990 單字庫</h1>
-   <p>每天 7:30 新增 50 個高分單字，20:00 複習同一批。目標：1 月 30 日前累積 2350 個。</p>
+   <p>每天 7:30 新增 50 個高分單字，20:00 複習同一批。目標：每天 50 個，5 月 31 日前累積 8400 個（1/31 考試前約 2400 個）。</p>
    <div class="bar" aria-label="總進度"><i id="gbar"></i></div>
    <p id="gtxt" style="font-size:14px;margin-top:6px"></p>
    <div class="bk">
@@ -195,7 +195,7 @@ const today=()=>fmt(new Date());
 const addDays=(ds,n)=>{const [y,m,d]=ds.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
 const diffDays=(a,b)=>{const p=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
 const CAT={formal:'商務正式',confusable:'易混淆',phrasal:'片語動詞',collocation:'搭配詞'};
-const GOAL=2350,END='2027-01-30',KEY='toeic990-progress';
+const GOAL=8400,END='2027-05-31',KEY='toeic990-progress';
 let W=[],byId=new Map();
 const mask=new Map();
 
@@ -258,7 +258,7 @@ function header(){
  $('#sRev').textContent=W.filter(w=>w.status==='review').length;$('#sDue').textContent=W.filter(w=>dueOf(w)<=t).length;
  $('#gbar').style.width=Math.min(100,n/GOAL*100)+'%';
  const left=Math.max(0,diffDays(t,END));
- $('#gtxt').textContent=`${n} / ${GOAL}（${(n/GOAL*100).toFixed(1)}%），距離 1/30 還有 ${left} 天`;
+ $('#gtxt').textContent=`${n} / ${GOAL}（${(n/GOAL*100).toFixed(1)}%），距離 5/31 還有 ${left} 天`;
 }
 
 /* tonight */
