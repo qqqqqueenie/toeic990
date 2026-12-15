@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多益 990 單字庫</title>
+<meta name="theme-color" content="#fbf8f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="多益單字">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f1;--ink:#4a3f35;--mut:#8c7f70;--em:#a8896b;--emd:#7d6450;--pk:#f1e9dd;--pki:#7d6450;--line:#e6dccb;--card:#fffdf8;--ok:#a8896b;--oki:#fff;--no:#f1e2d3;--noi:#8a5a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;font-weight:700}
+button:hover{border-color:var(--em)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+select,input{min-height:44px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;border-radius:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{color:var(--ink);background:var(--pk);border-bottom:2px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:30px}
+header h1{font-size:clamp(32px,6vw,52px);color:var(--emd)}
+header p{margin:8px 0 0;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats div{padding:12px 16px;background:var(--card);border-radius:20px;box-shadow:0 4px 0 var(--line)}
+.stats b{display:block;font-size:30px;line-height:1.1;color:var(--emd)}
+.stats span{font-size:13px;color:var(--mut)}
+.bar{height:16px;border-radius:999px;background:var(--card);margin-top:14px;overflow:hidden;border:2px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--em);width:0;border-radius:999px}
+.bk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bk button{min-height:36px;font-size:14px;padding:0 14px}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;padding:9px 16px;text-decoration:none;color:var(--ink);font-weight:700;border-radius:999px}
+nav a[aria-current]{background:var(--em);color:#fff}
+section{display:none;padding-block:24px 60px}
+section.on{display:block}
+section h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px;color:var(--emd)}
+.sub{color:var(--mut);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.msg{padding:18px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
+
+.tn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;background:var(--pk);color:var(--pki);padding:18px 20px;border-radius:24px;margin-bottom:16px}
+.tn b{font-size:44px;line-height:1;color:var(--ink)}
+.list{display:grid;gap:10px}
+.w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border:2px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--card)}
+.en{font-size:21px;font-weight:800}
+.kk{color:var(--pki);margin-left:8px;font-family:"Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif}
+.pos{color:var(--mut);margin-left:6px}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;margin-left:8px;border-radius:999px;background:var(--pk);color:var(--pki);font-weight:700;border:1px solid var(--line)}
+.zh{font-weight:700;margin-top:4px}
+.note{font-size:14px;color:var(--pki);background:var(--pk);display:inline-block;padding:0 8px;border-radius:8px;margin-top:4px}
+.ex{margin-top:6px}.exz{color:var(--mut);font-size:15px}
+.mask{margin-top:6px;padding:10px 12px;border-radius:14px;background:repeating-linear-gradient(45deg,var(--no),var(--no) 8px,transparent 8px,transparent 16px);border:1.5px dashed var(--line);color:var(--mut);font-size:14px}
+.side{display:flex;flex-direction:column;gap:6px;align-items:stretch;width:112px}
+.side button{padding:0 8px;font-size:14px}
+.side .l[aria-pressed=true]{background:var(--ok);color:var(--oki);border-color:var(--oki)}
+.side .r[aria-pressed=true]{background:var(--no);color:var(--noi);border-color:var(--noi)}
+.side .t{background:var(--em);color:#fff;border-color:var(--em)}
+.say{min-height:32px;padding:0 10px;font-size:13px;margin-left:8px;vertical-align:middle}
+.judge{display:flex;gap:6px;margin-top:8px}
+@media(max-width:560px){.w{grid-template-columns:1fr}.side{flex-direction:row;width:auto;flex-wrap:wrap}.side button{flex:1}}
+
+.fc{border:2px solid var(--line);border-radius:28px;min-height:300px;display:grid;place-items:center;text-align:center;padding:28px;background:var(--card);cursor:pointer;user-select:none;box-shadow:0 6px 0 var(--line)}
+.fc.back{background:var(--pk);color:var(--ink)}
+.fc .big{font-size:clamp(34px,7vw,56px);font-weight:800;line-height:1.1}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.ctl .l{background:var(--ok);color:var(--oki)}.ctl .r{background:var(--no);color:var(--noi)}
+@media(max-width:560px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.g4 button{border-radius:18px;min-height:56px}
+.g4 button:nth-child(1){background:var(--no);color:var(--noi)}.g4 button:nth-child(2){background:#f6efe5;color:var(--emd)}.g4 button:nth-child(3){background:#e9dccb;color:var(--emd)}.g4 button:nth-child(4){background:var(--ok);color:var(--oki)}
+.g4 small{display:block;font-weight:400;font-size:12px;opacity:.85;line-height:1.2}
+@media(max-width:560px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.qz{border:2px solid var(--line);border-radius:24px;padding:22px;background:var(--card)}
+.qz .qq{font-size:clamp(22px,4vw,30px);font-weight:800;line-height:1.25;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts button{text-align:left;padding:10px 16px;font-weight:400;min-height:56px;border-radius:18px}
+.opts .ok{background:var(--ok);color:var(--oki);border-color:var(--oki)}.opts .no{background:var(--no);color:var(--noi);border-color:var(--noi)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>多益 990 單字庫</h1>
+   <p>每天 7:30 新增 50 個高分單字，20:00 複習同一批。目標：1 月 30 日前累積 2350 個。</p>
+   <div class="bar" aria-label="總進度"><i id="gbar"></i></div>
+   <p id="gtxt" style="font-size:14px;margin-top:6px"></p>
+   <div class="bk">
+    <button id="bExport">備份進度</button>
+    <button id="bImport">匯入進度</button>
+    <input id="bFile" type="file" accept=".json,application/json" hidden>
+   </div>
+   <p class="sub" style="font-size:13px;margin:6px 0 0">勾選進度存在這台裝置的瀏覽器。換手機或電腦時，先按「備份進度」，再到另一台按「匯入進度」。</p>
+  </div>
+  <div class="stats">
+   <div><b id="sTotal">–</b><span>已收錄單字</span></div>
+   <div><b id="sLearn">–</b><span>已學會</span></div>
+   <div><b id="sRev">–</b><span>需複習</span></div>
+   <div><b id="sDue">–</b><span>今天到期 (間隔複習)</span></div>
+  </div>
+ </div>
+</header>
+
+<nav><div class="wrap">
+ <a href="#tonight">晚上複習</a><a href="#library">單字複習區</a><a href="#flash">閃卡</a><a href="#srs">間隔複習</a><a href="#quiz">小測驗</a>
+</div></nav>
+
+<section id="tonight"><div class="wrap">
+ <h2>晚上複習專區</h2>
+ <p class="sub">晚上 8 點用這裡把當天那批單字過一遍，逐一勾「已學會」或「需複習」。</p>
+ <div class="row">
+  <label for="tDay">批次</label><select id="tDay"></select>
+  <button id="tMaskAll">全部自測</button>
+  <button id="tOnlyUn" aria-pressed="false">只看未勾選</button>
+ </div>
+ <div class="tn">
+  <div><div>今晚複習進度</div><b id="tProg">0 / 0</b><div class="bar"><i id="tBar"></i></div></div>
+  <div id="tSplit" style="text-align:right"></div>
+ </div>
+ <div class="list" id="tList"><div class="msg">載入中…</div></div>
+</div></section>
+
+<section id="library"><div class="wrap">
+ <h2>單字複習區</h2>
+ <p class="sub">每天的新單字會自動加進來。篩選「需複習」就能只看還不熟的字。</p>
+ <div class="row">
+  <input id="lQ" type="search" placeholder="搜尋英文或中文" aria-label="搜尋">
+  <select id="lSt" aria-label="狀態"><option value="all">全部狀態</option><option value="review">需複習</option><option value="learned">已學會</option><option value="none">未勾選</option></select>
+  <select id="lCat" aria-label="類別"><option value="all">全部類別</option></select>
+  <select id="lDay" aria-label="日期"><option value="all">全部日期</option></select>
+  <button id="lMaskAll">全部自測</button>
+ </div>
+ <p class="sub" id="lCount"></p>
+ <div class="list" id="lList"></div>
+ <div class="row" style="margin-top:14px"><button id="lMore" hidden>顯示更多</button></div>
+</div></section>
+
+<section id="flash"><div class="wrap">
+ <h2>閃卡</h2>
+ <p class="sub">點卡片或按空白鍵翻面，左右鍵換卡。</p>
+ <div class="row">
+  <select id="fDeck" aria-label="牌組"><option value="review">需複習</option><option value="today">最新一批</option><option value="none">未勾選</option><option value="all">全部</option></select>
+  <button id="fShuf">洗牌</button><span id="fPos" class="sub" style="margin:0"></span>
+ </div>
+ <div class="fc" id="fCard" tabindex="0" role="button" aria-label="翻面"></div>
+ <div class="ctl"><button id="fPrev">上一張</button><button class="r" id="fRev">需複習</button><button class="l" id="fLearn">已學會</button><button id="fNext">下一張</button></div>
+</div></section>
+
+<section id="srs"><div class="wrap">
+ <h2>間隔複習</h2>
+ <p class="sub">依記憶程度自動排下次複習日：忘了明天再見，越熟間隔越長。選「忘了」會標為需複習，「簡單」標為已學會。</p>
+ <p class="sub" id="sInfo"></p>
+ <div class="fc" id="sCard" tabindex="0" role="button" aria-label="翻面"></div>
+ <div class="g4" id="sBtns" hidden>
+  <button data-g="0">忘了<small id="sg0"></small></button><button data-g="3">困難<small id="sg3"></small></button><button data-g="4">記得<small id="sg4"></small></button><button data-g="5">簡單<small id="sg5"></small></button>
+ </div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+ <h2>小測驗</h2>
+ <p class="sub">答錯的單字會自動標為「需複習」。</p>
+ <div class="tn" style="grid-template-columns:minmax(0,1fr) auto;align-items:center">
+  <div><b style="font-size:26px">今日測驗</b><div>今天這批單字，看英文選中文，三選一</div></div>
+  <button id="qDaily" style="background:var(--em);color:#fff;border-color:var(--em)">開始今日測驗</button>
+ </div>
+ <div class="row">
+  <select id="qPool" aria-label="範圍"><option value="today">最新一批</option><option value="yesterday">前一批</option><option value="review">需複習</option><option value="due">今天到期</option><option value="all">全部單字</option></select>
+  <select id="qType" aria-label="題型"><option value="e2z">看英文選中文</option><option value="mix">混合題型</option><option value="z2e">看中文選英文</option><option value="fill">例句填空</option></select>
+  <select id="qN" aria-label="題數"><option>10</option><option>20</option><option selected>50</option></select>
+  <select id="qOpt" aria-label="選項數"><option value="3" selected>三選一</option><option value="4">四選一</option></select>
+  <button id="qGo" style="background:var(--ink);color:var(--bg)">開始測驗</button>
+ </div>
+ <div id="qBox"><div class="msg">選好範圍和題型後按「開始測驗」。</div></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tz='Asia/Taipei';
+const fmt=d=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
+const today=()=>fmt(new Date());
+const addDays=(ds,n)=>{const [y,m,d]=ds.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
+const diffDays=(a,b)=>{const p=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+const CAT={formal:'商務正式',confusable:'易混淆',phrasal:'片語動詞',collocation:'搭配詞'};
+const GOAL=2350,END='2027-01-30',KEY='toeic990-progress';
+let W=[],byId=new Map();
+const mask=new Map();
+
+/* progress: { id: {status, srs} } in localStorage */
+let P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){P={}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){alert('瀏覽器無法儲存進度，請關閉無痕模式。')}}
+
+function save(id,patch){
+ const w=byId.get(id);if(w)Object.assign(w,patch);
+ const p=P[id]||(P[id]={});
+ if('status' in patch)p.status=patch.status;
+ if('srs' in patch)p.srs=patch.srs;
+ if(!p.status&&!p.srs)delete P[id];
+ persist();renderAll();
+}
+function setStatus(id,s){const w=byId.get(id);save(id,{status:w&&w.status===s?null:s})}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* backup / restore */
+$('#bExport').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({app:'toeic990',date:today(),progress:P},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='多益進度-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+$('#bImport').addEventListener('click',()=>$('#bFile').click());
+$('#bFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());const pr=d&&d.progress;if(!pr||typeof pr!=='object')throw 0;
+  const clean={};for(const [k,v] of Object.entries(pr)){if(v&&typeof v==='object'){const o={};if(v.status==='learned'||v.status==='review')o.status=v.status;if(v.srs&&typeof v.srs==='object'&&/^\d{4}-\d\d-\d\d$/.test(v.srs.due||''))o.srs={iv:+v.srs.iv||1,ef:+v.srs.ef||2.5,reps:+v.srs.reps||0,due:v.srs.due};if(o.status||o.srs)clean[String(k)]=o}}
+  P=clean;persist();merge();renderAll();alert('已匯入 '+Object.keys(clean).length+' 個單字的進度。');
+ }catch(err){alert('這個檔案不是單字進度備份。')}
+ e.target.value='';
+});
+
+function rowHTML(w){
+ const m=mask.get(w.id);
+ const ans=`<div class="zh">${esc(w.zh)}</div>${w.note?`<div class="note">${esc(w.note)}</div>`:''}<div class="ex">${esc(w.ex)}</div><div class="exz">${esc(w.exZh)}</div>`;
+ const body=m==='hid'?`<div class="mask">中文意思和例句已遮住，先在心裡回答，再按「看答案」。</div>`:ans+(m==='shown'?`<div class="judge"><button data-a="ok" data-id="${esc(w.id)}">我答對了</button><button data-a="bad" data-id="${esc(w.id)}">答錯了</button></div>`:'');
+ return `<div class="w"><div><span class="en">${esc(w.word)}</span>${w.kk?`<span class="kk">[${esc(w.kk)}]</span>`:''}<span class="pos">${esc(w.pos)}</span><span class="tag">${esc(CAT[w.cat]||w.cat)}</span><button class="say" data-a="say" data-id="${esc(w.id)}" aria-label="發音">發音</button>${body}</div>
+ <div class="side"><button class="t" data-a="test" data-id="${esc(w.id)}">${m==='hid'?'看答案':'自測'}</button><button class="l" data-a="l" data-id="${esc(w.id)}" aria-pressed="${w.status==='learned'}">已學會</button><button class="r" data-a="r" data-id="${esc(w.id)}" aria-pressed="${w.status==='review'}">需複習</button></div></div>`;
+}
+function onListClick(e){
+ const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a,w=byId.get(id);if(!w)return;
+ if(a==='l')setStatus(id,'learned');else if(a==='r')setStatus(id,'review');
+ else if(a==='say')speak(w.word);
+ else if(a==='test'){mask.set(id,mask.get(id)==='hid'?'shown':'hid');renderAll()}
+ else if(a==='ok'){mask.delete(id);save(id,{status:'learned'})}
+ else if(a==='bad'){mask.delete(id);save(id,{status:'review'})}
+}
+$('#tList').addEventListener('click',onListClick);$('#lList').addEventListener('click',onListClick);
+
+const days=()=>[...new Set(W.map(w=>w.day))].sort().reverse();
+const latest=()=>days()[0];
+const dueOf=w=>(w.srs&&w.srs.due)||w.day;
+
+function header(){
+ const t=today(),n=W.length;
+ $('#sTotal').textContent=n;$('#sLearn').textContent=W.filter(w=>w.status==='learned').length;
+ $('#sRev').textContent=W.filter(w=>w.status==='review').length;$('#sDue').textContent=W.filter(w=>dueOf(w)<=t).length;
+ $('#gbar').style.width=Math.min(100,n/GOAL*100)+'%';
+ const left=Math.max(0,diffDays(t,END));
+ $('#gtxt').textContent=`${n} / ${GOAL}（${(n/GOAL*100).toFixed(1)}%），距離 1/30 還有 ${left} 天`;
+}
+
+/* tonight */
+let tOnlyUn=false;
+function renderTonight(){
+ const ds=days(),sel=$('#tDay'),cur=sel.value;
+ sel.innerHTML=ds.map(d=>`<option value="${esc(d)}">${esc(d)}${d===today()?'（今天）':''}</option>`).join('');
+ sel.value=ds.includes(cur)?cur:(ds.includes(today())?today():ds[0]||'');
+ const list=W.filter(w=>w.day===sel.value).sort((a,b)=>(a.n||0)-(b.n||0));
+ const done=list.filter(w=>w.status).length;
+ $('#tProg').textContent=`${done} / ${list.length}`;$('#tBar').style.width=(list.length?done/list.length*100:0)+'%';
+ $('#tSplit').innerHTML=`已學會 <b style="font-size:22px">${list.filter(w=>w.status==='learned').length}</b><br>需複習 <b style="font-size:22px">${list.filter(w=>w.status==='review').length}</b>`;
+ const show=tOnlyUn?list.filter(w=>!w.status):list;
+ $('#tList').innerHTML=show.length?show.map(rowHTML).join(''):`<div class="msg">${list.length?'這批都勾完了，做得好。':'還沒有單字。'}</div>`;
+}
+$('#tDay').addEventListener('change',renderTonight);
+$('#tOnlyUn').addEventListener('click',e=>{tOnlyUn=!tOnlyUn;e.target.setAttribute('aria-pressed',tOnlyUn);e.target.textContent=tOnlyUn?'顯示全部':'只看未勾選';renderTonight()});
+$('#tMaskAll').addEventListener('click',()=>{const l=W.filter(w=>w.day===$('#tDay').value);const all=l.every(w=>mask.get(w.id)==='hid');l.forEach(w=>all?mask.delete(w.id):mask.set(w.id,'hid'));renderAll()});
+
+/* library */
+let lLimit=60;
+function libList(){
+ const q=$('#lQ').value.trim().toLowerCase(),st=$('#lSt').value,c=$('#lCat').value,d=$('#lDay').value;
+ return W.filter(w=>(st==='all'||(st==='none'?!w.status:w.status===st))&&(c==='all'||w.cat===c)&&(d==='all'||w.day===d)&&(!q||(w.word+' '+w.zh).toLowerCase().includes(q)))
+  .sort((a,b)=>a.day===b.day?(a.n||0)-(b.n||0):(a.day<b.day?1:-1));
+}
+function renderLib(){
+ const dsel=$('#lDay'),dv=dsel.value;
+ dsel.innerHTML='<option value="all">全部日期</option>'+days().map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');dsel.value=[...dsel.options].some(o=>o.value===dv)?dv:'all';
+ const l=libList();$('#lCount').textContent=`符合 ${l.length} 個`;
+ $('#lList').innerHTML=l.length?l.slice(0,lLimit).map(rowHTML).join(''):'<div class="msg">沒有符合的單字。</div>';
+ $('#lMore').hidden=l.length<=lLimit;
+}
+$('#lCat').innerHTML+=Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+['#lQ','#lSt','#lCat','#lDay'].forEach(s=>$(s).addEventListener('input',()=>{lLimit=60;renderLib()}));
+$('#lMore').addEventListener('click',()=>{lLimit+=60;renderLib()});
+$('#lMaskAll').addEventListener('click',()=>{const l=libList().slice(0,lLimit);const all=l.every(w=>mask.get(w.id)==='hid');l.forEach(w=>all?mask.delete(w.id):mask.set(w.id,'hid'));renderAll()});
+
+/* flashcards */
+let fDeck=[],fi=0,fBack=false;
+function buildDeck(){
+ const v=$('#fDeck').value,lt=latest();
+ fDeck=W.filter(w=>v==='all'||(v==='review'&&w.status==='review')||(v==='none'&&!w.status)||(v==='today'&&w.day===lt)).map(w=>w.id);fi=0;fBack=false;renderFlash();
+}
+function renderFlash(){
+ const c=$('#fCard');fi=Math.max(0,Math.min(fi,fDeck.length-1));
+ const w=byId.get(fDeck[fi]);
+ $('#fPos').textContent=fDeck.length?`第 ${fi+1} / ${fDeck.length} 張`:'';
+ if(!w){c.className='fc';c.innerHTML='<div class="sub">這個牌組目前沒有單字。</div>';return}
+ c.className='fc'+(fBack?' back':'');
+ c.innerHTML=fBack?`<div><div class="big" style="font-size:clamp(26px,5vw,40px)">${esc(w.zh)}</div>${w.note?`<div class="note">${esc(w.note)}</div>`:''}<p>${esc(w.ex)}<br><span class="exz">${esc(w.exZh)}</span></p></div>`
+  :`<div><div class="big">${esc(w.word)}</div>${w.kk?`<div class="kk" style="font-size:20px;margin:4px 0 0">[${esc(w.kk)}]</div>`:''}<div class="pos">${esc(w.pos)} · ${esc(CAT[w.cat]||'')}</div>${w.status?`<p class="sub">目前：${w.status==='learned'?'已學會':'需複習'}</p>`:''}</div>`;
+}
+const flip=()=>{fBack=!fBack;renderFlash()};
+const fGo=d=>{fi+=d;fBack=false;renderFlash()};
+$('#fCard').addEventListener('click',flip);$('#fDeck').addEventListener('change',buildDeck);
+$('#fShuf').addEventListener('click',()=>{fDeck.sort(()=>Math.random()-.5);fi=0;fBack=false;renderFlash()});
+$('#fPrev').addEventListener('click',()=>fGo(-1));$('#fNext').addEventListener('click',()=>fGo(1));
+$('#fRev').addEventListener('click',()=>{const id=fDeck[fi];if(id){save(id,{status:'review'});fGo(1)}});
+$('#fLearn').addEventListener('click',()=>{const id=fDeck[fi];if(id){save(id,{status:'learned'});fGo(1)}});
+
+/* SRS */
+let sCur=null,sBack=false;
+function nextSrs(w,g){
+ const s=Object.assign({iv:0,ef:2.5,reps:0},w.srs||{});
+ if(g===0){s.reps=0;s.iv=1;s.ef=Math.max(1.3,s.ef-.2)}
+ else{let iv=s.reps===0?1:s.reps===1?3:Math.round(s.iv*s.ef);if(g===3){iv=Math.max(1,Math.round((s.reps<2?1:s.iv*1.2)));s.ef=Math.max(1.3,s.ef-.15)}if(g===5){iv=Math.round(iv*1.4)+1;s.ef+=.15}s.iv=iv;s.reps++}
+ s.due=addDays(today(),s.iv);return s;
+}
+function renderSrs(){
+ const t=today(),q=W.filter(w=>dueOf(w)<=t).sort((a,b)=>dueOf(a)<dueOf(b)?-1:1);
+ $('#sInfo').textContent=`今天待複習 ${q.length} 個`;
+ if(!sCur||!q.some(w=>w.id===sCur)){sCur=q[0]&&q[0].id;sBack=false}
+ const w=byId.get(sCur),c=$('#sCard');
+ if(!w){c.className='fc';c.innerHTML='<div class="sub">今天的間隔複習都完成了。</div>';$('#sBtns').hidden=true;return}
+ c.className='fc'+(sBack?' back':'');
+ c.innerHTML=sBack?`<div><div class="big" style="font-size:clamp(22px,4vw,30px)">${esc(w.word)}</div><div class="big" style="font-size:clamp(26px,5vw,40px);margin-top:8px">${esc(w.zh)}</div><p>${esc(w.ex)}<br><span class="exz">${esc(w.exZh)}</span></p></div>`
+  :`<div><div class="big">${esc(w.word)}</div>${w.kk?`<div class="kk" style="font-size:20px">[${esc(w.kk)}]</div>`:''}<div class="pos">${esc(w.pos)}</div><p class="sub">想想中文意思，點卡片看答案</p></div>`;
+ $('#sBtns').hidden=!sBack;
+ if(sBack)[0,3,4,5].forEach(g=>{$('#sg'+g).textContent=nextSrs(w,g).iv+' 天後'});
+}
+$('#sCard').addEventListener('click',()=>{sBack=!sBack;renderSrs()});
+$('#sBtns').addEventListener('click',e=>{const b=e.target.closest('button');const w=byId.get(sCur);if(!b||!w)return;const g=+b.dataset.g;
+ const p={srs:nextSrs(w,g)};if(g===0)p.status='review';if(g===5)p.status='learned';sCur=null;sBack=false;save(w.id,p)});
+
+/* quiz */
+let Q=[],qi=0,qScore=0,qWrong=[];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function blankRe(word){const toks=word.replace(/\(.*?\)/g,'').trim().split(/\s+/).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ return new RegExp('\\b'+toks.map(t=>t.length>4?t.slice(0,t.length-1)+'\\w*':t+'\\w*').join('\\s+(?:\\w+\\s+)?')+'\\b','i')}
+function makeQ(w,type){
+ const others=shuffle(W.filter(x=>x.id!==w.id&&x.cat===w.cat).concat(shuffle(W.filter(x=>x.id!==w.id&&x.cat!==w.cat)))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,(+$('#qOpt').value||3)-1);
+ if(type==='mix')type=['e2z','z2e','fill'][Math.floor(Math.random()*3)];
+ if(type==='fill'){const re=blankRe(w.word);if(!re.test(w.ex))type='e2z';else return{w,type,q:w.ex.replace(re,'______'),hint:w.exZh,opts:shuffle([w,...others].map(x=>({id:x.id,t:x.word})))}}
+ if(type==='z2e')return{w,type,q:w.zh,hint:'選出對應的英文',opts:shuffle([w,...others].map(x=>({id:x.id,t:x.word})))};
+ return{w,type:'e2z',q:w.word,hint:(w.kk?'['+w.kk+'] ':'')+w.pos,opts:shuffle([w,...others].map(x=>({id:x.id,t:x.zh})))};
+}
+function startQuiz(){
+ const p=$('#qPool').value,lt=latest(),prev=days()[1],t=today();
+ const pool=W.filter(w=>p==='all'||(p==='review'&&w.status==='review')||(p==='today'&&w.day===lt)||(p==='yesterday'&&w.day===prev)||(p==='due'&&dueOf(w)<=t));
+ if(pool.length<1||W.length<4){$('#qBox').innerHTML='<div class="msg">這個範圍的單字不夠出題。</div>';return}
+ Q=shuffle(pool.slice()).slice(0,+$('#qN').value).map(w=>makeQ(w,$('#qType').value));qi=0;qScore=0;qWrong=[];renderQ();
+}
+function renderQ(){
+ const box=$('#qBox');
+ if(qi>=Q.length){box.innerHTML=`<div class="qz"><div class="sub">測驗結束</div><div class="qq">${qScore} / ${Q.length} 題答對</div>${qWrong.length?`<p>答錯的字已標為需複習：</p><p>${qWrong.map(w=>`<b>${esc(w.word)}</b> ${esc(w.zh)}`).join('<br>')}</p>`:'<p>全對！</p>'}<button id="qAgain">再測一次</button></div>`;$('#qAgain').addEventListener('click',startQuiz);return}
+ const q=Q[qi];const lab={e2z:'這個字的中文是？',z2e:'哪個英文符合這個意思？',fill:'選出最適合填入空格的字'}[q.type];
+ box.innerHTML=`<div class="qz"><div class="sub">第 ${qi+1} / ${Q.length} 題 · ${lab}</div><div class="qq">${esc(q.q)}</div><p class="sub">${esc(q.hint)}</p><div class="opts">${q.opts.map(o=>`<button data-id="${esc(o.id)}">${esc(o.t)}</button>`).join('')}</div><div id="qFb"></div></div>`;
+ box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.done)return;q.done=1;
+  const ok=b.dataset.id===q.w.id;box.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.id===q.w.id)x.classList.add('ok')});
+  if(ok)qScore++;else{b.classList.add('no');qWrong.push(q.w);save(q.w.id,{status:'review'})}
+  $('#qFb').innerHTML=`<p style="margin-top:14px"><b>${esc(q.w.word)}</b> ${esc(q.w.pos)} ${esc(q.w.zh)}<br>${esc(q.w.ex)}<br><span class="exz">${esc(q.w.exZh)}</span></p><button id="qNext" style="background:var(--ink);color:var(--bg)">下一題</button>`;
+  $('#qNext').addEventListener('click',()=>{qi++;renderQ()});$('#qNext').focus();
+ });
+}
+$('#qGo').addEventListener('click',startQuiz);
+$('#qDaily').addEventListener('click',()=>{$('#qPool').value='today';$('#qType').value='e2z';$('#qN').value='50';$('#qOpt').value='3';startQuiz();$('#qBox').scrollIntoView({block:'start'})});
+
+/* routing + keys */
+const views=['tonight','library','flash','srs','quiz'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'tonight';
+ views.forEach(x=>$('#'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ if(v==='flash'&&!fDeck.length)buildDeck()}
+addEventListener('hashchange',route);route();
+addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;const v=location.hash.slice(1);
+ if(v==='flash'){if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowRight')fGo(1);else if(e.key==='ArrowLeft')fGo(-1)}
+ if(v==='srs'&&e.key===' '){e.preventDefault();sBack=!sBack;renderSrs()}});
+
+function renderAll(){header();renderTonight();renderLib();renderFlash();renderSrs()}
+
+/* data: words.json next to this page */
+let RAW=[];
+function merge(){
+ W=RAW.map(x=>{const p=P[x.id]||{};return Object.assign({},x,{status:p.status||null,srs:p.srs?Object.assign({},p.srs):null})});
+ byId=new Map(W.map(w=>[w.id,w]));
+}
+const fail=m=>{$('#tList').innerHTML=`<div class="msg">${esc(m)}</div>`};
+fetch('words.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{
+ RAW=Array.isArray(list)?list.filter(x=>x&&x.id&&x.word):[];
+ merge();if(location.hash==='#flash')buildDeck();renderAll();
+ if(!RAW.length)fail('單字庫還是空的，第一批單字會在早上 7:30 加入。');
+}).catch(()=>fail('讀不到單字檔，請確認網路後重新整理。'));
+}
+</script>
+</body>
+</html>
